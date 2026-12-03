@@ -45,7 +45,16 @@ const songs=[
 {title:'Deep It',artist:'Cosmonkey',src:'audio/Deep%20It.mp3'},
 {title:'FUNK DO ELEVATOR',artist:'MXZI, DJ VTTT77, DJ VYZ & MC Henry',src:'audio/FUNK%20DO%20ELEVATOR.mp3'},
 {title:'Goat Attitude',artist:'Gribbly',src:'audio/Goat%20Attitude.mp3'},
-{title:'My Heart (last few minutes just spinning)',artist:'Different Heaven & EH!DE',src:'audio/Different%20Heaven%20%26%20EH!DE%20-%20My%20Heart%20Drumstep%20NCS%20-%20Copyright%20Free%20Music.mp3'}];
+{title:'My Heart (last few minutes just spinning)',artist:'Different Heaven & EH!DE',src:'audio/Different%20Heaven%20%26%20EH!DE%20-%20My%20Heart%20Drumstep%20NCS%20-%20Copyright%20Free%20Music.mp3'},
+{title:'the cure',artist:'Olivia Rodrigo',src:'audio/the%20cure.mp3'},
+{title:'Shatter Me',artist:'Lindsey Stirling (ft. Halestorm)',src:'audio/Shatter%20Me%20Featuring%20Lzzy%20Hale.mp3'},
+{title:'Charlie Brown',artist:'Coldplay',src:'audio/Charlie%20Brown.mp3'},
+{title:'Dead Weight',artist:'PVRIS',src:'audio/Dead%20Weight.mp3'},
+{title:'feelslikeimfallinginlove',artist:'Coldplay',src:'audio/feelslikeimfallinginlove.mp3'},
+{title:'Displayholic',artist:'AnythingBecomeMoe & Hatsune Miku',src:'audio/ache-s.mp3'},
+{title:'Jax Toy',artist:'Jakeneutron (ft. Michael Kovach and Amanda Hufford)',src:'audio/39299348585801024.mp3'},
+{title:'Bubblegum Beats! (sped up)',artist:'Hatsune Miku',src:'audio/Bubblegum%20Beats!%20(sped%20up).mp3'},
+{title:'Uncle Chester’s Flea Market',artist:'Martin Klem',src:'audio/UCFM-release.mp3'}];
 const $=id=>document.getElementById(id), audio=$('audio');let current=0,shuffle=false,repeat=0,seeking=false,page='home',favorites=JSON.parse(localStorage.getItem('an_favs')||'[]'),playlists=JSON.parse(localStorage.getItem('an_playlists')||'[]'),activePlaylist=null,lyricsOpen=false;const userUrls={};
 const icon=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;const musicIcon=()=>icon('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
