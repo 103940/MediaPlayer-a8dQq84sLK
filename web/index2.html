@@ -1,5 +1,4 @@
-
-
+<!-- Gemini V1.3 with tab stule updates --!>
 <!doctype html>
 <html lang="en">
 <head>
@@ -54,16 +53,23 @@ const songs=[
 {title:'Doodle',artist:'Zachz Winner',src:'../audio/doodle.mp3',image:'../images/IMG_5019.jpeg'}
 ];
 const $=id=>document.getElementById(id),audio=$('audio');let current=0,shuffle=false,repeat=0,seeking=false,page='home',favorites=JSON.parse(localStorage.getItem('an_favs')||'[]'),playlists=JSON.parse(localStorage.getItem('an_playlists')||'[]'),activePlaylist=null,lyricsOpen=false;
+const defaultFavicon="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='.9em' font-size='20'%3E♫%3C/text%3E%3C/svg%3E";
 const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`,musicIcon=()=>icon('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function art(s,cls=''){return s.image?`<img src="${safe(s.image)}" alt="${safe(s.title)} cover" class="${cls}">`:musicIcon();}
 function fmt(t){return !Number.isFinite(t)||t<0?'0:00':`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`}
+function getGreeting(){
+  const h=new Date().getHours();
+  if(h>=0&&h<12)return'Good morning';
+  if(h>=12&&h<=17)return'Good afternoon';
+  return'Good evening';
+}
 function songCard(s,i){return `<article class="song-card"><div class="cover" data-art="${i}">${art(s)}</div><div class="card-title" data-play="${i}">${safe(s.title)}</div><div class="card-artist" data-play="${i}">${safe(s.artist)}</div></article>`}
 function rowHTML(s,i){return `<div class="song-row ${i===current?'selected':''}"><span class="row-num">${String(i+1).padStart(2,'0')}</span><div class="row-cover" data-art="${i}">${art(s)}</div><div class="row-copy" data-play="${i}"><div class="row-name">${safe(s.title)}</div><div class="row-artist">${safe(s.artist)}</div></div><button class="small-btn" data-fav="${i}">${favorites.includes(i)?'♥':'♡'}</button></div>`}
 function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('trackTotal').textContent=`${songs.length} TRACKS`;
  $('eyebrow').textContent=({home:'Your music, all in one place',now:'Currently playing',playlists:'Made by you',favorites:'Your saved songs',settings:'Make it yours'})[page];
- $('pageTitle').textContent=({home:'Good evening',now:'Now Playing',playlists:'Your Playlists',favorites:'Favorites',settings:'Settings'})[page];
+ $('pageTitle').textContent=({home:getGreeting(),now:'Now Playing',playlists:'Your Playlists',favorites:'Favorites',settings:'Settings'})[page];
  $('pageSub').textContent=({home:'Pick something you love and press play.',now:'The song you selected, ready to go.',playlists:'Create collections and add songs to them.',favorites:'All the songs you have saved.',settings:'Personalize AudioNest and add your own music.'})[page];
  const c=$('content');
  if(page==='home')c.innerHTML=`<section class="hero"><div><div class="eyebrow">AUDIONEST COLLECTION</div><h2>Your music, your mood.</h2><p>Jump back into your library and find your next favorite.</p><button class="primary" id="playAll">Play all songs</button></div><div class="hero-art">${musicIcon()}</div></section><div class="section-head"><h2>Recommended for you</h2><span class="muted">Your collection</span></div><div class="song-grid">${songs.slice(0,6).map(songCard).join('')}</div><div class="section-head"><h2>All songs</h2><span class="muted">${songs.length} tracks</span></div><div class="panel song-table">${songs.map(rowHTML).join('')}</div>`;
@@ -72,7 +78,11 @@ function render(){
  else if(page==='playlists'){if(activePlaylist!==null){const p=playlists[activePlaylist];if(!p){activePlaylist=null;render();return;}const a=p.ids.map(i=>songs[i]).filter(Boolean);c.innerHTML=`<button class="small-btn" id="backLists">← Back</button><div class="section-head"><h2>${safe(p.name)} · ${a.length} songs</h2><button class="primary" id="addSongs">Add songs</button></div>${a.length?`<div class="panel song-table">${a.map(s=>rowHTML(s,songs.indexOf(s))).join('')}</div>`:'<div class="empty">This playlist is empty. Add songs to get started.</div>'}`;}else c.innerHTML=`<div class="playlist-tools"><button class="primary" id="createPlaylist">+ Create playlist</button></div>${playlists.length?`<div class="song-grid">${playlists.map((p,i)=>`<article class="song-card" data-playlist="${i}"><div class="cover">${musicIcon()}</div><div class="card-title">${safe(p.name)}</div><div class="card-artist">${p.ids.length} songs</div></article>`).join('')}</div>`:'<div class="empty">Your playlists will appear here. Create one and add songs from your library.</div>'}`;}
  else if(page==='settings')c.innerHTML=`<div class="settings-grid"><section class="panel setting"><h3>Accent color</h3><p>Choose the color used for buttons, highlights, and player progress.</p><div class="swatches"><button class="swatch" data-color="gray" style="background:#bfc2cb"></button><button class="swatch" data-color="white" style="background:#f4f4f4"></button><button class="swatch" data-color="brown" style="background:#b68c6a"></button></div></section><section class="panel setting"><h3>Play your own song</h3><p>Choose an audio file from your device. It will be added to this session's library.</p><input class="field" id="uploadSong" type="file" accept="audio/*"></section><section class="panel setting"><h3>Playback</h3><p>Shuffle and repeat are available from Now Playing. Favorites and playlists stay on this device.</p><button class="primary" id="goNow">Open Now Playing</button></section></div>`;
 }
-function favicon(){document.title=audio.paused?'AudioNest':songs[current].title+' — AudioNest';$('dynamicFavicon').href=songs[current].image||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='.9em' font-size='20'%3E♫%3C/text%3E%3C/svg%3E";}
+function favicon(){
+  const isPlaying = !audio.paused && audio.currentTime > 0 && !audio.ended;
+  document.title = isPlaying ? songs[current].title + ' — AudioNest' : 'AudioNest';
+  $('dynamicFavicon').href = (isPlaying && songs[current].image) ? songs[current].image : defaultFavicon;
+}
 function syncMini(){const s=songs[current];$('miniTitle').textContent=s.title;$('miniArtist').textContent=s.artist;$('miniThumb').innerHTML=art(s);favicon();}
 function loadSong(i,auto=true){current=(i+songs.length)%songs.length;audio.pause();audio.src=songs[current].src;audio.load();syncMini();if(page==='now')render();if(auto)play();}
 async function play(){try{await audio.play();}catch(e){const m=$('playbackError');if(m){m.hidden=false;m.textContent='Could not start playback: '+(e.message||'audio unavailable');}console.error(e);}}
